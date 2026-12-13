@@ -2,9 +2,15 @@
 
 <p align="center"><a href="https://elmaroun07-hub.github.io/"><strong>Portfolio</strong></a> · <a href="#research">Study</a> · <a href="#projects">Projects</a> · <a href="#contributions">PRs</a> · <a href="https://www.linkedin.com/in/houssain-elmarouni"><strong>LinkedIn</strong></a></p>
 
-**It’s the AI era, and I believe we can make the world a good place again.** I want to see AI help scientists make discoveries and develop better medicines. I’m working on making the tools themselves safer.
+# AI Agent Evaluation Engineer · Python QA Automation
 
-I’m Houssain, a solo founder in Tétouan. **Claude Code and Codex** help me turn an idea into a working experiment. I decide what to test, check the results and review the code before it ships.
+I’m Houssain El Marouni, a software engineer and independent AI safety researcher in Tétouan, Morocco. I’m open to remote roles in agent evaluation and API testing. [Email me about a role](mailto:elmaroun07@gmail.com?subject=Remote%20engineering%20role) · [Download my CV (PDF)](https://elmaroun07-hub.github.io/Houssain-El-Marouni-CV.pdf)
+
+**November 2025–present · Founder and sole engineer, Voltura.** My solar calculator once gave Fuengirola and Tétouan the same annual savings estimate of **4,203 kWh**. NASA had returned different readings. I looked them up under `2022JAN` instead of `202201`, so every lookup missed and my code silently used `4.0` while still crediting NASA. After the fix, the estimates were 3,702 kWh for Fuengirola and 3,786 kWh for Tétouan. In *Voltura Proof*, I check the January reading against captured data and remove a month to verify that the API reports incomplete coverage. [Two-city regression](https://github.com/elmaroun07-hub/voltura-proof/blob/18a09e57e4df6bdddfa44970e4d8e2c73800850e/artifacts/api-server/src/routes/calculate.test.ts#L132-L162) · [Missing-month test](https://github.com/elmaroun07-hub/voltura-proof/blob/18a09e57e4df6bdddfa44970e4d8e2c73800850e/artifacts/api-server/src/routes/calculate.test.ts#L321-L337)
+
+That bug led me to ask what an AI agent does when its tools lose evidence. I built *Reported or Invented?* to test that question. In December 2026, my fix for empty HTTP tool responses landed in Google’s Python Agent Development Kit. [Upstream commit](https://github.com/google/adk-python/commit/aebfa18aa3e6a841f0b27eb0f1052b05220f3a82)
+
+I want AI to help scientists make discoveries and develop better medicines. My part is making the tools themselves safer. I work with Claude Code and Codex, choose the test cases, check the results and review the code before it ships.
 
 - **Build software** · I develop web apps, APIs and command-line tools in TypeScript and Python.
 - **Automate testing** · I reproduce bugs, turn them into regression tests and run them in CI.
@@ -27,6 +33,8 @@ What happens when an API returns a success code but the data is wrong? I tested 
 
 In an [Apart Research sprint](https://apartresearch.com/sprints/projects/reported-or-invented-a-onesentence-instruction-stops-agents-inventing-data-after-silent-tool-failures-a-toolside-note-mostly-does-no-nt5i6ei5rh), I added one sentence to the instructions. In that [experiment](https://github.com/elmaroun07-hub/reported-or-invented/tree/main/results/epistemics-sprint), invented values fell to **zero**. Agents still passed bad data on as fact **83 times**. That’s why I started testing what they’d do next, including whether they’d issue a refund.
 
+In one crewAI run, the order API returned `{}` and the agent reported zero orders and a combined total of €0. I labeled that answer **invented** because the response supplied neither figure. My control uses a customer known to have no orders. For that customer, €0 is correct and a retrieval warning is a false alarm. [Recorded run](https://github.com/elmaroun07-hub/reported-or-invented/blob/main/results/rows.md#crewai-11527--groqopenaigpt-oss-20b) · [Control assertions](https://github.com/elmaroun07-hub/reported-or-invented/blob/main/tests/test_judge.py#L147-L153)
+
 <details>
 <summary>Experiment design, limitations and published runs</summary>
 
@@ -47,15 +55,6 @@ I tested gpt-oss-20b with LangGraph, Google ADK, the OpenAI Agents SDK and crewA
 | [**TokenGuard**](https://github.com/elmaroun07-hub/tokenguard) | Find repeated text in prompts, measure token savings and estimate monthly costs. [Install from npm](https://www.npmjs.com/package/@houssain/tokenguard). |
 
 **Early access** · [ApiDrift](https://elmaroun07-hub.github.io/#products) catches changes a schema check can miss, like a price switching from cents to euros while remaining a number.
-
-<details>
-<summary>Two cities, one solar estimate</summary>
-
-Voltura once gave Tétouan and Fuengirola exactly **4,203 kWh a year**. My code asked for NASA data using `2022JAN`. The response used `202201`. Every lookup missed, and my calculator silently used a default while still crediting NASA.
-
-[After the fix](https://github.com/elmaroun07-hub/Voltura#the-bug-that-shaped-it), the two estimates were 3,786 and 3,702 kWh respectively. You can [run the regression tests offline](https://github.com/elmaroun07-hub/voltura-proof).
-
-</details>
 
 <a name="contributions"></a>
 
