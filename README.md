@@ -4,7 +4,7 @@
 
 # AI Agent Evaluation Engineer · Python QA Automation
 
-I’m Houssain El Marouni, a software engineer and independent AI safety researcher in Tétouan, Morocco. I’m open to remote roles in agent evaluation and API testing. [Email me about a role](mailto:elmaroun07@gmail.com?subject=Remote%20engineering%20role) · [Download my CV (PDF)](https://elmaroun07-hub.github.io/Houssain-El-Marouni-CV.pdf)
+I’m Houssain El Marouni, a software engineer and independent AI safety researcher in Tétouan, Morocco. I’m open to remote roles in agent evaluation and API testing. [Email me about a role](mailto:elmaroun07@gmail.com?subject=Remote%20engineering%20role) · [Download my CV (PDF)](https://raw.githubusercontent.com/elmaroun07-hub/elmaroun07-hub.github.io/main/Houssain-El-Marouni-CV.pdf)
 
 **November 2025–present · Founder and sole engineer, Voltura.** My solar calculator once gave Fuengirola and Tétouan the same annual savings estimate of **4,203 kWh**. NASA had returned different readings. I looked them up under `2022JAN` instead of `202201`, so every lookup missed and my code silently used `4.0` while still crediting NASA. After the fix, the estimates were 3,702 kWh for Fuengirola and 3,786 kWh for Tétouan. In *Voltura Proof*, I check the January reading against captured data and remove a month to verify that the API reports incomplete coverage. [Two-city regression](https://github.com/elmaroun07-hub/voltura-proof/blob/18a09e57e4df6bdddfa44970e4d8e2c73800850e/artifacts/api-server/src/routes/calculate.test.ts#L132-L162) · [Missing-month test](https://github.com/elmaroun07-hub/voltura-proof/blob/18a09e57e4df6bdddfa44970e4d8e2c73800850e/artifacts/api-server/src/routes/calculate.test.ts#L321-L337)
 
