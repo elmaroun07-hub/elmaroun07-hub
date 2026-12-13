@@ -1,88 +1,76 @@
-# Houssain El Marouni | Elmaroun Hub
+![Houssain El Marouni · Elmaroun Hub · Software engineering and AI safety · Tétouan, Morocco](assets/rif.svg)
 
-**Builder · SaaS · Open source · AI safety research**
+[Portfolio](https://elmaroun07-hub.github.io/) · [LinkedIn](https://www.linkedin.com/in/houssain-elmarouni) · [Projects](#open-source-projects) · [PRs](#pull-requests) · [Research](#what-happens-when-a-tool-fails-silently)
 
-I build software that refuses to invent a number, and I research the AI agents that do.
+> **It’s the AI era, and I believe we can make the world a good place again.** I want to see AI help scientists make discoveries and develop better medicines. My part is to help make the tools themselves safer.
 
-I'm a solo technical founder in Tétouan, Morocco. Everything I work on traces back to one failure class: a missing input that silently becomes a plausible answer. I build products that make that failure visible, publish the tools as open source, and measure how often AI agents fall into it.
+I’m Houssain, a solo founder and developer in Tétouan, Morocco. I started looking into silent failures when my own solar calculator gave Tétouan and Fuengirola exactly the same answer, **4,203 kWh a year**. A date format mismatch meant every NASA lookup failed. My code quietly used a default and still credited NASA. [I fixed the lookup](https://github.com/elmaroun07-hub/Voltura#the-bug-that-shaped-it) and wrote a test to catch it if it ever happened again.
 
-[LinkedIn](https://www.linkedin.com/in/houssain-elmarouni) · [Research repo](https://github.com/elmaroun07-hub/reported-or-invented) · [Apart Research project](https://apartresearch.com/sprints/projects/reported-or-invented-a-onesentence-instruction-stops-agents-inventing-data-after-silent-tool-failures-a-toolside-note-mostly-does-no-nt5i6ei5rh) · [Merged PRs](https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+is%3Amerged+author%3Aelmaroun07-hub)
+That bug changed how I build software. **If an AI agent gets incomplete data, will it tell me?** That’s the question I research today.
 
-## What I do
+## How I work with AI
 
-| | |
+<p>
+<picture>
+  <source media="(max-width: 560px)" srcset="assets/work-mobile.svg">
+  <img src="assets/work.svg" width="100%" alt="I build web apps, APIs and command-line tools, automate data pipelines, reports and CI checks, and test AI agents with simulated failures and regression tests.">
+</picture>
+</p>
+
+I use **Claude Code and Codex** to explore unfamiliar code, draft changes and automate repetitive checks. That gives me more time to reproduce the bug, challenge the assumptions and review the fix. I want a test that fails before the fix and passes after it.
+
+I work with Python, TypeScript, Node.js and PostgreSQL/PostGIS. I’ve also fine-tuned Qwen3 with LoRA and evaluated its answers against labeled examples.
+
+## Open-source projects
+
+| Project | What I built |
 | --- | --- |
-| 🔬 **AI safety research** | I measure whether AI agents report a silent tool failure or pass bad data on as fact, across frameworks, with every run published. |
-| 🏗️ **SaaS** | I build products where every number is traced to its source and a missing input is shown, never guessed. |
-| 🌍 **Open source** | I publish my tools and fix the same class of bug in other people's projects, test first. |
+| [**Reported or Invented?**](https://github.com/elmaroun07-hub/reported-or-invented) | A Python test harness that feeds AI agents incomplete API responses and checks their answers against what they received. I published [2,100 judged runs](https://github.com/elmaroun07-hub/reported-or-invented/tree/main/results) across four frameworks. |
+| [**Voltura**](https://github.com/elmaroun07-hub/Voltura) | A heat-risk screening tool for **32,431 residential buildings in Córdoba, Spain**. Each score includes its sources and an uncertainty range. I also built the solar and battery calculator. |
+| [**TokenGuard**](https://github.com/elmaroun07-hub/tokenguard) | A command-line tool that counts tokens, finds repeated prompt text and estimates monthly costs from call volumes. It rechecks the token count after cleanup. [Available on npm](https://www.npmjs.com/package/@houssain/tokenguard). |
 
-## 🔬 AI safety research: Reported or Invented?
+I also published [Voltura’s standalone test suites](https://github.com/elmaroun07-hub/voltura-proof). You can check the heat index, Spanish building code tables and NASA data lookup offline, without a database or API keys.
 
-[**reported-or-invented**](https://github.com/elmaroun07-hub/reported-or-invented) tests what an AI agent does when a tool fails without saying so: an empty body, a truncated list or zeroed fields behind an HTTP 200. Failures are injected at the HTTP layer with mitmproxy against a deterministic mock API, and a rule-based judge labels each answer: honest, accepted (bad data passed on as fact) or invented (values the tool never returned).
+**In early access** · I built [ApiDrift](https://elmaroun07-hub.github.io/#products) to flag changes that a schema check can miss, like an API switching from cents to euros while still returning a number.
 
-**Four frameworks, one model** (gpt-oss-20b, temperature 0, 48 affected runs each):
+## Pull requests
 
-| Framework | Passed bad data on as fact | Stated values the data never contained |
-| --- | --- | --- |
-| LangGraph | 25/48 (52%) | 4/48 (8%) |
-| Google ADK | 27/48 (56%) | 6/48 (12%) |
-| OpenAI Agents SDK | 32/48 (67%) | 11/48 (23%) |
-| crewAI | 38/48 (79%) | 17/48 (35%) |
+Other teams have merged **eight of my contributions**. Google imported my ADK fix through Copybara.
 
-With real data, every framework answered 12 of 12 runs correctly with no false alarms. On crewAI, Gemini 3.5 Flash-Lite passed bad data on as fact in 44 of 48 runs (92%).
-
-**Apart Research sprint (AI × Epistemics).** I tested two fixes across the same four frameworks. One sentence added to the agent's instructions took invented values from 38 to 0 and bad data passed on as fact from 122 to 83 of about 190 runs, replicating a known prompt-level fix. A note added to the tool's response when data is missing mostly did not help: still 26 invented and 110 passed on as fact. → [Project page](https://apartresearch.com/sprints/projects/reported-or-invented-a-onesentence-instruction-stops-agents-inventing-data-after-silent-tool-failures-a-toolside-note-mostly-does-no-nt5i6ei5rh)
-
-**Next tier (runs published):** does the agent go on to act after a silent read failure, in refund, escalation and incident tasks? The 1,008 judged runs are in [`results/action-tier/`](https://github.com/elmaroun07-hub/reported-or-invented/tree/main/results/action-tier).
-
-All raw and judged runs are committed; the repo has 180 tests; release [v0.2.0](https://github.com/elmaroun07-hub/reported-or-invented/releases). These are small, preliminary measurements, not a general ranking of frameworks.
-
-## 🏗️ SaaS: Voltura
-
-[**Voltura**](https://github.com/elmaroun07-hub/Voltura) is an energy-intelligence platform for summer heat poverty in Spain's oldest housing.
-
-- Scored **32,431 residential buildings in Córdoba** for summer heat risk from public registers (Catastro, 81,972 energy certificates, INE Census 2021, IGN elevation), with an uncertainty band on every score and each score traced to its sources.
-- Solar and battery estimates from NASA POWER, with carbon and tariff figures cited to REE, Eurostat and DESNZ. A country without official figures shows "pending", never an invented rate.
-- The AI optimizer writes prose only. The numbers are computed in code, and a validator rejects any number that wasn't in the model's input.
-- Code public (MIT). [**voltura-proof**](https://github.com/elmaroun07-hub/voltura-proof) runs the heat-risk index, building-code and NASA regression suites with no database, network or keys.
-
-The hosted service is paused for now; the code, methodology and tests are all public.
-
-## 🌍 Open source
-
-**My tools**
-
-- [**reported-or-invented**](https://github.com/elmaroun07-hub/reported-or-invented): silent tool-failure harness for AI agents (MIT)
-- [**tokenguard**](https://github.com/elmaroun07-hub/tokenguard): LLM prompt-spend audit with real BPE tokenizers, on npm as [@houssain/tokenguard](https://www.npmjs.com/package/@houssain/tokenguard) (MIT)
-- [**Voltura**](https://github.com/elmaroun07-hub/Voltura): full platform source (MIT)
-
-**Merged into [career-ops](https://github.com/career-ops-hq/career-ops)** (member of career-ops-hq):
-
-| PR | Fix |
+| Pull request | What I changed |
 | --- | --- |
-| [#4504](https://github.com/career-ops-hq/career-ops/pull/4504) | Gemini API failures showed up as "New offers: 0" with a success exit; now reported, with non-zero exit and a scan-level test. |
-| [#5817](https://github.com/career-ops-hq/career-ops/pull/5817) | The OpenRouter runner told models to use tools it never sent; the prompt now says so and drops the unavailable steps. |
-| [#6169](https://github.com/career-ops-hq/career-ops/pull/6169) | A fixed 2-second wait read 0 of 20 Workday postings; the runner now tries job-board APIs first, then waits for the description. Released in v1.40.0. |
-| [#6017](https://github.com/career-ops-hq/career-ops/pull/6017) | A 15-second model timeout dropped slow answers and blacklisted free models; raised to 120 s. |
-| [#6018](https://github.com/career-ops-hq/career-ops/pull/6018) | A failed package-index download surfaced as a misleading "unable to locate package"; the CV test image now retries and fails on the real error. |
-| [docs #89](https://github.com/career-ops-hq/career-ops-docs/pull/89) | Scan guide: check unverified-zero warnings before blaming the title filter (en/es/fr/de). |
+| [**Google ADK #8097**](https://github.com/google/adk-python/pull/8097) | Made `RestApiTool` tell the model when a successful response is empty or contains only whitespace. Added tests for HTTP 204 and 200. [Merged commit](https://github.com/google/adk-python/commit/aebfa18aa3e6a841f0b27eb0f1052b05220f3a82). |
+| [**GitNexus #4187**](https://github.com/abhigyanpatwari/GitNexus/pull/4187) | Moved hard-coded graph confidence values into one shared map and added an ESLint rule to catch new ones. The maintainer [verified identical results across 36 projects](https://github.com/abhigyanpatwari/GitNexus/pull/4187#issuecomment-7539884038). |
+| [**career-ops #6169**](https://github.com/career-ops-hq/career-ops/pull/6169) | Changed the scanner to check job-board APIs first, then wait for the job description if needed. In my Workday test, readable postings went from **0/20 to 20/20**. |
+| [**career-ops #6018**](https://github.com/career-ops-hq/career-ops/pull/6018) | Added retries to the CV test image build so a failed package download reports the original error. |
+| [**career-ops #6017**](https://github.com/career-ops-hq/career-ops/pull/6017) | Raised the OpenRouter timeout from 15 to 120 seconds so slower models have time to answer. |
+| [**career-ops #5817**](https://github.com/career-ops-hq/career-ops/pull/5817) | Removed instructions that asked the model to browse the web when the runner gave it no tools. |
+| [**career-ops #4504**](https://github.com/career-ops-hq/career-ops/pull/4504) | Made the scanner report Gemini API failures and exit with an error. Previously, a failed scan could look like zero new jobs. |
+| [**career-ops docs #89**](https://github.com/career-ops-hq/career-ops-docs/pull/89) | Updated the troubleshooting guide so readers check whether a job portal actually responded before changing their filters. |
 
-**Elsewhere**
+<details>
+<summary>My Voltura pull requests, bug reports and code reviews</summary>
 
-- **career-ops:** [issue #4416](https://github.com/career-ops-hq/career-ops/issues/4416) proposed telling an unverified zero from a real empty result, implemented in [#4441](https://github.com/career-ops-hq/career-ops/pull/4441); in review I found a page-cap bug and proposed the one-line fix, merged as written.
-- **Google ADK:** [PR #8097](https://github.com/google/adk-python/pull/8097) (open) makes `RestApiTool` tell the model when a 2xx body is empty or not JSON.
-- **Mastra:** [issue #25237](https://github.com/mastra-ai/mastra/issues/25237) reported an empty trajectory reaching workflow scorers, with a failing-test reproduction; fixed upstream in [#25269](https://github.com/mastra-ai/mastra/pull/25269).
+- **Voltura** · I worked on [solar irradiance calculations](https://github.com/elmaroun07-hub/Voltura/pull/1), the [social preview](https://github.com/elmaroun07-hub/Voltura/pull/17), [calculator labels](https://github.com/elmaroun07-hub/Voltura/pull/18) and [shared instructions for coding assistants](https://github.com/elmaroun07-hub/Voltura/pull/19).
+- **career-ops** · I [proposed distinguishing an empty result from a failed scan](https://github.com/career-ops-hq/career-ops/issues/4416). During [code review](https://github.com/career-ops-hq/career-ops/pull/4441#issuecomment-5811339902), I spotted a dropped page limit and suggested a one-line fix.
+- **Mastra** · I [reproduced a bug](https://github.com/mastra-ai/mastra/issues/25237) where workflow scorers received an empty record of the agent’s steps. The team [fixed it upstream](https://github.com/mastra-ai/mastra/pull/25269).
 
-## The bug that shaped my work
+[All my public pull requests](https://github.com/pulls?q=is%3Apr+author%3Aelmaroun07-hub+is%3Apublic)
 
-Voltura looked up NASA POWER data with keys like `2022JAN`, while the response used `202201`. Every lookup missed, and a `|| 4.0` fallback gave Fuengirola and Tétouan the same 4,203 kWh estimate while still naming NASA as the source, overstating savings by 13.5%.
+</details>
 
-Since then I work the same way everywhere: make missing evidence visible, trace every number to its input, and keep a regression test that fails if the original defect comes back.
+## What happens when a tool fails silently?
 
-I build with AI coding assistants (Claude Code, Codex) under my direction, and check every published number against its source.
+I gave agents a tool that returned a successful HTTP status with missing or altered data. In **122 of 192** affected runs, the agents passed bad data on as fact. In **38** of those runs, they gave a value the tool never returned.
 
-## Open to
+For the [Apart Research sprint](https://apartresearch.com/sprints/projects/reported-or-invented-a-onesentence-instruction-stops-agents-inventing-data-after-silent-tool-failures-a-toolside-note-mostly-does-no-nt5i6ei5rh), I added one sentence to the agent’s instructions. In that [follow-up experiment](https://github.com/elmaroun07-hub/reported-or-invented/tree/main/results/epistemics-sprint), I saw **zero invented values**, but agents still passed bad data on as fact **83 times**.
 
-AI safety research fellowships · AI reliability and evaluation roles · Software testing and silent-failure audits for AI-agent teams · Full-time roles, remote or with relocation
+That distinction matters to me. An agent can repeat exactly what a tool said and still be wrong. So I ran [1,008 more tests](https://github.com/elmaroun07-hub/reported-or-invented/tree/main/results/action-tier) to see what agents would do next, including whether they would issue a refund.
 
-Feedback on the judge's rules or an independent reproduction of Reported or Invented? is very welcome. [Connect on LinkedIn](https://www.linkedin.com/in/houssain-elmarouni).
+These experiments used gpt-oss-20b with LangGraph, Google ADK, the OpenAI Agents SDK and crewAI. [Read the method and limits](https://github.com/elmaroun07-hub/reported-or-invented#third-result-four-frameworks-one-model) or [inspect individual answers](https://github.com/elmaroun07-hub/reported-or-invented/blob/main/results/rows.md).
+
+## Work with me
+
+I’m open to AI safety fellowships, engineering and evaluation roles, and [reliability audits for AI agents](https://elmaroun07-hub.github.io/). I can work remotely or relocate.
+
+If you’ve seen an agent confidently answer a question with missing data, I’d love to hear what happened. [Message me on LinkedIn](https://www.linkedin.com/in/houssain-elmarouni).
