@@ -14,9 +14,9 @@ I changed `RestApiTool` to tell the model when a successful response is empty or
 
 [View my code and tests in Google’s repository ↗](https://github.com/google/adk-python/commit/aebfa18aa3e6a841f0b27eb0f1052b05220f3a82)
 
-### Google ADK for Python plugin · Planned
+### Google ADK for Python plugin · In development
 
-I plan to build a plugin to help developers spot empty tool results while reviewing an agent run.
+I’m building a plugin that helps developers spot when an agent answers a question even though its tool failed or returned nothing.
 
 <a name="mix"></a>
 
